@@ -1,0 +1,89 @@
+/* ── Inter Variable Font ─────────────────────────────────────────── */
+/* Must precede all other @imports per CSS spec */
+@import url("https://rsms.me/inter/inter.css");
+
+@import "tailwindcss";
+
+/* ── Design tokens ───────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter var', 'Inter', ui-sans-serif, system-ui,
+               -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ── Global reset + font baseline ───────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+
+  /* Contextual alternates (Inter's ligatures) + kerning on by default */
+  font-feature-settings: 'calt' 1, 'kern' 1;
+
+  /* Subpixel smoothing — critical for Inter at small sizes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Hint the browser to optimize for legibility */
+  text-rendering: optimizeLegibility;
+
+  /* Prevent synthetic bold/italic from degrading the variable font */
+  font-synthesis: none;
+}
+
+/* ── Heading style ───────────────────────────────────────────────── */
+/* Page titles and section headers */
+.t-heading {
+  font-feature-settings: 'calt' 1, 'kern' 1, 'cv03' 1;
+  letter-spacing: -0.022em;
+}
+
+/* ── Display numerics — large metric values ──────────────────────── */
+/*
+ * For the metrics row (views, spend, wallet).
+ * tnum  = tabular (fixed-width) digits so columns align perfectly
+ * lnum  = lining numerals that sit on the baseline
+ * zero  = slashed zero — distinguishes 0 from O in financial data
+ * ss01  = disambiguation set (cleaner 1, I, l forms)
+ * calt  = OFF — suppresses ligatures that can look odd in number strings
+ */
+.num-display {
+  font-feature-settings: 'tnum' 1, 'lnum' 1, 'zero' 1, 'ss01' 1, 'calt' 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.03em;
+}
+
+/* ── Inline numerics — table cells, small amounts ────────────────── */
+/* Lighter treatment: tabular + lining + slashed zero */
+.num {
+  font-feature-settings: 'tnum' 1, 'lnum' 1, 'zero' 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── Uppercase eyebrow / label text ─────────────────────────────── */
+/* Turn off calt for all-caps text — ligatures look wrong there */
+.label-caps {
+  font-feature-settings: 'calt' 0, 'kern' 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ── Monospace data (sats, hashes) ───────────────────────────────── */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+}
+
+/* ── Button / input baseline ─────────────────────────────────────── */
+button, input, select, textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
